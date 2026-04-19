@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Gestão - Teste Java + MySQL</title>
+    <style>
+        body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:30px}
+        .container{max-width:900px;margin:auto;background:#fff;padding:24px;border-radius:12px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
+        h1{margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{border:1px solid #ddd;padding:16px;border-radius:10px}
+        input,select,button,textarea{width:100%;padding:10px;margin-top:8px;margin-bottom:10px;box-sizing:border-box}
+        button{cursor:pointer;background:#1f6feb;color:#fff;border:none;border-radius:8px}
+        pre{background:#111;color:#0f0;padding:12px;border-radius:8px;overflow:auto}
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Sistema Gestão - Testes</h1>
+    <div class="grid">
+        <div class="card">
+            <h3>Usuário</h3>
+            <input id="nome" placeholder="Nome">
+            <input id="cpf" placeholder="CPF">
+            <input id="email" placeholder="Email">
+            <select id="cargo"><option>Administrador</option><option>Gerente</option><option>Colaborador</option></select>
+            <input id="login" placeholder="Login">
+            <input id="senha" placeholder="Senha">
+            <button onclick="cadastrarUsuario()">Cadastrar Usuário</button>
+        </div>
+        <div class="card">
+            <h3>Projeto</h3>
+            <input id="pnome" placeholder="Nome do projeto">
+            <input id="gerenteId" placeholder="ID do gerente">
+            <select id="status"><option>planejado</option><option>em andamento</option><option>concluído</option><option>cancelado</option></select>
+            <button onclick="cadastrarProjeto()">Cadastrar Projeto</button>
+        </div>
+    </div>
+    <h3>Saída</h3>
+    <pre id="saida">Aguardando...</pre>
+</div>
+<script>
+    const API = 'http://localhost:8080'; // ajuste para seu Java
+    function log(msg){document.getElementById('saida').textContent = JSON.stringify(msg,null,2)}
+
+    async function cadastrarUsuario(){
+        const body={
+            nome:nome.value, cpf:cpf.value, email:email.value, cargo:cargo.value,
+            login:login.value, senha:senha.value
+        };
+        log(body);
+        // descomente quando seu backend existir:
+        // const r=await fetch(API+'/usuarios',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        // log(await r.json());
+    }
+
+    async function cadastrarProjeto(){
+        const body={
+            nome:pnome.value,
+            gerente_id:Number(gerenteId.value),
+            status:status.value,
+            data_inicio:new Date().toISOString().slice(0,10)
+        };
+        log(body);
+        // const r=await fetch(API+'/projetos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+        // log(await r.json());
+    }
+</script>
+</body>
+</html>
